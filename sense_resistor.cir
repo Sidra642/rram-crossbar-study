@@ -1,0 +1,32 @@
+* 3x3 resistive crossbar
+* Row input voltages
+V1 row1 0 0.1
+V2 row2 0 0.2
+V3 row3 0 0.3
+
+* Cells: name, row node, column node, resistance
+R11 row1 col1 1Meg
+R21 row2 col1 500k
+R31 row3 col1 333.333k
+
+* Column 2 (G = 2, 1, 2 uS)
+R12 row1 col2 500k
+R22 row2 col2 1Meg
+R32 row3 col2 500k
+
+* Column 3 (G = 3, 2, 1 uS)
+R13 row1 col3 333.333k
+R23 row2 col3 500k
+R33 row3 col3 1Meg
+
+
+* 0 V sources: hold each column at ground and measure its current
+Rs1 col1 0 100k
+Vs2 col2 0 0
+Vs3 col3 0 0
+
+.control
+op
+print v(col1) v(col1)/100k i(Vs2) i(Vs3)
+.endc
+.end
