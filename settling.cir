@@ -1,0 +1,38 @@
+* Settling time of the transistor-level column amplifier
+.model nch nmos (level=1 vto=0.4 kp=200u lambda=0.05)
+.model pch pmos (level=1 vto=-0.4 kp=80u lambda=0.05)
+
+Vdd vdd 0 0.9
+Vss vss 0 -0.9
+Ib  vdd nb 10u
+M8  nb nb vss vss nch W=2u L=1u
+M5  tail nb vss vss nch W=4u L=1u
+M1  n1 col  tail vss nch W=10u L=1u
+M2  n2 0    tail vss nch W=10u L=1u
+M3  n1 n1 vdd vdd pch W=5u L=1u
+M4  n2 n1 vdd vdd pch W=5u L=1u
+M6  out n2 vdd vdd pch W=20u L=1u
+M7  out nb vss vss nch W=8u L=1u
+Cc  n2 out 1p
+
+* Inputs switch on at 100 ns
+V1 row1 0 PULSE(0 0.1 100n 1n 1n 5u 10u)
+V2 row2 0 PULSE(0 0.2 100n 1n 1n 5u 10u)
+V3 row3 0 PULSE(0 0.3 100n 1n 1n 5u 10u)
+R11 row1 col 1Meg
+R21 row2 col 500k
+R31 row3 col 333.333k
+Rf  col out 100k
+
+* assumed column wire capacitance
+Ccol col 0 100f
+
+.control
+tran 1n 3u
+meas tran vfinal find v(out) at=3u
+let err = abs(v(out) - vfinal)
+meas tran t_last when err=0.0014 cross=last
+meas tran vmin min v(out)
+meas tran colpeak max v(col)
+.endc
+.end
