@@ -38,3 +38,10 @@ The error values are assumed, not measured from real RRAM devices.
 
 About 3-4 bits per cell is enough for this small network. The small rise at
 4 bits is only 3 test images and is not a real improvement.
+
+## Read noise (30 runs per setting)
+| Sigma | 0 % | 2 % | 5 % | 10 % | 20 % | 30 % |
+|---|---|---|---|---|---|---|
+| Accuracy (%) | 96.7 | 96.9 | 96.6 | 95.7 | 91.7 | 84.5 |
+
+Read noise changes on every read, unlike programming variation, which stays fixed.
