@@ -2,3 +2,4 @@
 __pycache__/
 fog/data/
 fog/windows.npz
+fog/rtl/sim
