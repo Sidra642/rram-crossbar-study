@@ -1,0 +1,648 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2019  Clifford Wolf <clifford@clifford.at>           |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.9 (git sha1 1979e0b)
+
+
+-- Running command `read_verilog shift_mult.v neuron.v; synth -flatten -top neuron; abc -lut 6; opt_clean; stat' --
+
+1. Executing Verilog-2005 frontend: shift_mult.v
+Parsing Verilog input from `shift_mult.v' to AST representation.
+Generating RTLIL representation for module `\shift_mult'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: neuron.v
+Parsing Verilog input from `neuron.v' to AST representation.
+Generating RTLIL representation for module `\neuron'.
+Successfully finished Verilog frontend.
+
+3. Executing SYNTH pass.
+
+3.1. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1.1. Analyzing design hierarchy..
+Top module:  \neuron
+Used module:     \shift_mult
+
+3.1.2. Analyzing design hierarchy..
+Top module:  \neuron
+Used module:     \shift_mult
+Removed 0 unused modules.
+
+3.2. Executing PROC pass (convert processes to netlists).
+
+3.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$neuron.v:17$8 in module neuron.
+Marked 3 switch rules as full_case in process $proc$shift_mult.v:11$1 in module shift_mult.
+Removed a total of 0 dead cases.
+
+3.2.3. Executing PROC_INIT pass (extract init attributes).
+
+3.2.4. Executing PROC_ARST pass (detect async resets in processes).
+
+3.2.5. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\neuron.$proc$neuron.v:17$8'.
+     1/1: $0\acc[31:0]
+Creating decoders for process `\shift_mult.$proc$shift_mult.v:11$1'.
+     1/6: $2\y[31:0]
+     2/6: $1\y[31:0]
+     3/6: $1\shifted[31:0]
+     4/6: $0\y[31:0]
+     5/6: $0\shifted[31:0]
+     6/6: $0\wide[31:0]
+
+3.2.6. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\shift_mult.\shifted' from process `\shift_mult.$proc$shift_mult.v:11$1'.
+No latch inferred for signal `\shift_mult.\y' from process `\shift_mult.$proc$shift_mult.v:11$1'.
+No latch inferred for signal `\shift_mult.\wide' from process `\shift_mult.$proc$shift_mult.v:11$1'.
+
+3.2.7. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\neuron.\acc' using process `\neuron.$proc$neuron.v:17$8'.
+  created $dff cell `$procdff$28' with positive edge clock.
+
+3.2.8. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 2 empty switches in `\neuron.$proc$neuron.v:17$8'.
+Removing empty process `neuron.$proc$neuron.v:17$8'.
+Found and cleaned up 3 empty switches in `\shift_mult.$proc$shift_mult.v:11$1'.
+Removing empty process `shift_mult.$proc$shift_mult.v:11$1'.
+Cleaned up 5 empty switches.
+
+3.3. Executing FLATTEN pass (flatten design).
+Using template shift_mult for cells of type shift_mult.
+<suppressed ~2 debug messages>
+No more expansions possible.
+Deleting now unused module shift_mult.
+
+3.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module neuron.
+<suppressed ~2 debug messages>
+
+3.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \neuron..
+Removed 0 unused cells and 29 unused wires.
+<suppressed ~1 debug messages>
+
+3.6. Executing CHECK pass (checking for obvious problems).
+checking module neuron..
+found and reported 0 problems.
+
+3.7. Executing OPT pass (performing simple optimizations).
+
+3.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module neuron.
+
+3.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\neuron'.
+Removed a total of 0 cells.
+
+3.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \neuron..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 1/2 on $mux $techmap\term1.$procmux$20.
+    dead port 1/2 on $mux $techmap\term2.$procmux$20.
+Removed 2 multiplexer ports.
+<suppressed ~5 debug messages>
+
+3.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \neuron.
+Performed a total of 0 changes.
+
+3.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\neuron'.
+Removed a total of 0 cells.
+
+3.7.6. Executing OPT_RMDFF pass (remove dff with constant values).
+
+3.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \neuron..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+3.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module neuron.
+
+3.7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \neuron..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~5 debug messages>
+
+3.7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \neuron.
+Performed a total of 0 changes.
+
+3.7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\neuron'.
+Removed a total of 0 cells.
+
+3.7.13. Executing OPT_RMDFF pass (remove dff with constant values).
+
+3.7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \neuron..
+
+3.7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module neuron.
+
+3.7.16. Finished OPT passes. (There is nothing left to do.)
+
+3.8. Executing WREDUCE pass (reducing word size of cells).
+Removed top 8 bits (of 32) from port A of cell neuron.$techmap\term1.$sshr$shift_mult.v:15$6 ($sshr).
+Removed top 8 bits (of 32) from port A of cell neuron.$techmap\term1.$sshl$shift_mult.v:14$4 ($sshl).
+Removed top 31 bits (of 32) from port B of cell neuron.$techmap\term1.$ge$shift_mult.v:14$3 ($ge).
+Removed top 8 bits (of 32) from port A of cell neuron.$techmap\term2.$sshr$shift_mult.v:15$6 ($sshr).
+Removed top 8 bits (of 32) from port A of cell neuron.$techmap\term2.$sshl$shift_mult.v:14$4 ($sshl).
+Removed top 31 bits (of 32) from port B of cell neuron.$techmap\term2.$ge$shift_mult.v:14$3 ($ge).
+
+3.9. Executing PEEPOPT pass (run peephole optimizers).
+
+3.10. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \neuron..
+
+3.11. Executing TECHMAP pass (map to technology primitives).
+
+3.11.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/cmp2lut.v
+Parsing Verilog input from `/usr/bin/../share/yosys/cmp2lut.v' to AST representation.
+Generating RTLIL representation for module `\_90_lut_cmp_'.
+Successfully finished Verilog frontend.
+
+3.11.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~20 debug messages>
+
+3.12. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module neuron:
+  creating $macc model for $add$neuron.v:19$10 ($add).
+  creating $macc model for $add$neuron.v:19$9 ($add).
+  creating $macc model for $techmap\term1.$neg$shift_mult.v:15$5 ($neg).
+  creating $macc model for $techmap\term1.$neg$shift_mult.v:18$7 ($neg).
+  creating $macc model for $techmap\term2.$neg$shift_mult.v:15$5 ($neg).
+  creating $macc model for $techmap\term2.$neg$shift_mult.v:18$7 ($neg).
+  merging $macc model for $add$neuron.v:19$9 into $add$neuron.v:19$10.
+  creating $alu model for $macc $techmap\term2.$neg$shift_mult.v:15$5.
+  creating $alu model for $macc $techmap\term1.$neg$shift_mult.v:18$7.
+  creating $alu model for $macc $techmap\term1.$neg$shift_mult.v:15$5.
+  creating $alu model for $macc $techmap\term2.$neg$shift_mult.v:18$7.
+  creating $macc cell for $add$neuron.v:19$10: $auto$alumacc.cc:354:replace_macc$29
+  creating $alu model for $techmap\term1.$ge$shift_mult.v:14$3 ($ge): new $alu
+  creating $alu model for $techmap\term2.$ge$shift_mult.v:14$3 ($ge): new $alu
+  creating $alu cell for $techmap\term2.$ge$shift_mult.v:14$3: $auto$alumacc.cc:474:replace_alu$32
+  creating $alu cell for $techmap\term1.$ge$shift_mult.v:14$3: $auto$alumacc.cc:474:replace_alu$43
+  creating $alu cell for $techmap\term2.$neg$shift_mult.v:18$7: $auto$alumacc.cc:474:replace_alu$54
+  creating $alu cell for $techmap\term1.$neg$shift_mult.v:15$5: $auto$alumacc.cc:474:replace_alu$57
+  creating $alu cell for $techmap\term1.$neg$shift_mult.v:18$7: $auto$alumacc.cc:474:replace_alu$60
+  creating $alu cell for $techmap\term2.$neg$shift_mult.v:15$5: $auto$alumacc.cc:474:replace_alu$63
+  created 6 $alu and 1 $macc cells.
+
+3.13. Executing SHARE pass (SAT-based resource sharing).
+Found 4 cells in module neuron that may be considered for resource sharing.
+  Analyzing resource sharing options for $techmap\term2.$sshr$shift_mult.v:15$6 ($sshr):
+    Found 1 activation_patterns using ctrl signal { $auto$rtlil.cc:1836:ReduceOr$42 \zero2 \valid \clear }.
+    Found 1 candidates: $techmap\term1.$sshr$shift_mult.v:15$6
+    Analyzing resource sharing with $techmap\term1.$sshr$shift_mult.v:15$6 ($sshr):
+      Found cell that is never activated: $add$neuron.v:19$9
+      Found 1 activation_patterns using ctrl signal { $auto$rtlil.cc:1836:ReduceOr$53 \valid \clear \zero1 }.
+      Activation pattern for cell $techmap\term2.$sshr$shift_mult.v:15$6: { $auto$rtlil.cc:1836:ReduceOr$42 \zero2 \valid \clear } = 4'0010
+      Activation pattern for cell $techmap\term1.$sshr$shift_mult.v:15$6: { $auto$rtlil.cc:1836:ReduceOr$53 \valid \clear \zero1 } = 4'0100
+      Size of SAT problem: 10 cells, 225 variables, 589 clauses
+      According to the SAT solver this pair of cells can not be shared.
+      Model from SAT solver: { $auto$rtlil.cc:1836:ReduceOr$42 $auto$rtlil.cc:1836:ReduceOr$53 \zero2 \valid \clear \zero1 } = 6'000100
+  Analyzing resource sharing options for $techmap\term2.$sshl$shift_mult.v:14$4 ($sshl):
+    Found 1 activation_patterns using ctrl signal { $auto$rtlil.cc:1836:ReduceOr$42 \zero2 \valid \clear }.
+    Found 1 candidates: $techmap\term1.$sshl$shift_mult.v:14$4
+    Analyzing resource sharing with $techmap\term1.$sshl$shift_mult.v:14$4 ($sshl):
+      Found 1 activation_patterns using ctrl signal { $auto$rtlil.cc:1836:ReduceOr$53 \valid \clear \zero1 }.
+      Activation pattern for cell $techmap\term2.$sshl$shift_mult.v:14$4: { $auto$rtlil.cc:1836:ReduceOr$42 \zero2 \valid \clear } = 4'1010
+      Activation pattern for cell $techmap\term1.$sshl$shift_mult.v:14$4: { $auto$rtlil.cc:1836:ReduceOr$53 \valid \clear \zero1 } = 4'1100
+      Size of SAT problem: 10 cells, 225 variables, 589 clauses
+      According to the SAT solver this pair of cells can not be shared.
+      Model from SAT solver: { $auto$rtlil.cc:1836:ReduceOr$42 $auto$rtlil.cc:1836:ReduceOr$53 \zero2 \valid \clear \zero1 } = 6'110100
+  Analyzing resource sharing options for $techmap\term1.$sshr$shift_mult.v:15$6 ($sshr):
+    Found 1 activation_patterns using ctrl signal { $auto$rtlil.cc:1836:ReduceOr$53 \valid \clear \zero1 }.
+    No candidates found.
+  Analyzing resource sharing options for $techmap\term1.$sshl$shift_mult.v:14$4 ($sshl):
+    Found 1 activation_patterns using ctrl signal { $auto$rtlil.cc:1836:ReduceOr$53 \valid \clear \zero1 }.
+    No candidates found.
+Removing 1 cells in module neuron:
+  Removing cell $add$neuron.v:19$9 ($add).
+
+3.14. Executing OPT pass (performing simple optimizations).
+
+3.14.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module neuron.
+
+3.14.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\neuron'.
+Removed a total of 0 cells.
+
+3.14.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \neuron..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~5 debug messages>
+
+3.14.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \neuron.
+    New input vector for $reduce_or cell $auto$alumacc.cc:509:replace_alu$41: { $auto$rtlil.cc:1864:Xor$38 $auto$rtlil.cc:1835:ReduceAnd$40 }
+    New input vector for $reduce_and cell $auto$alumacc.cc:64:get_eq$50: { $auto$alumacc.cc:490:replace_alu$44 [0] $auto$alumacc.cc:490:replace_alu$44 [1] $auto$alumacc.cc:490:replace_alu$44 [2] $auto$alumacc.cc:490:replace_alu$44 [3] }
+    New input vector for $reduce_and cell $auto$alumacc.cc:64:get_eq$39: { $auto$alumacc.cc:490:replace_alu$33 [0] $auto$alumacc.cc:490:replace_alu$33 [1] $auto$alumacc.cc:490:replace_alu$33 [2] $auto$alumacc.cc:490:replace_alu$33 [3] }
+  Optimizing cells in module \neuron.
+Performed a total of 3 changes.
+
+3.14.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\neuron'.
+Removed a total of 0 cells.
+
+3.14.6. Executing OPT_RMDFF pass (remove dff with constant values).
+
+3.14.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \neuron..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+3.14.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module neuron.
+
+3.14.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+3.14.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \neuron..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~5 debug messages>
+
+3.14.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \neuron.
+Performed a total of 0 changes.
+
+3.14.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\neuron'.
+Removed a total of 0 cells.
+
+3.14.13. Executing OPT_RMDFF pass (remove dff with constant values).
+
+3.14.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \neuron..
+
+3.14.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module neuron.
+
+3.14.16. Finished OPT passes. (There is nothing left to do.)
+
+3.15. Executing FSM pass (extract and optimize FSM).
+
+3.15.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+3.15.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+3.15.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+3.15.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \neuron..
+
+3.15.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+3.15.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+3.15.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+3.15.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+3.16. Executing OPT pass (performing simple optimizations).
+
+3.16.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module neuron.
+
+3.16.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\neuron'.
+Removed a total of 0 cells.
+
+3.16.3. Executing OPT_RMDFF pass (remove dff with constant values).
+
+3.16.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \neuron..
+
+3.16.5. Finished fast OPT passes.
+
+3.17. Executing MEMORY pass.
+
+3.17.1. Executing MEMORY_DFF pass (merging $dff cells to $memrd and $memwr).
+
+3.17.2. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \neuron..
+
+3.17.3. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+3.17.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \neuron..
+
+3.17.5. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+3.18. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \neuron..
+
+3.19. Executing OPT pass (performing simple optimizations).
+
+3.19.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module neuron.
+
+3.19.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\neuron'.
+Removed a total of 0 cells.
+
+3.19.3. Executing OPT_RMDFF pass (remove dff with constant values).
+
+3.19.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \neuron..
+
+3.19.5. Finished fast OPT passes.
+
+3.20. Executing MEMORY_MAP pass (converting $mem cells to logic and flip-flops).
+
+3.21. Executing OPT pass (performing simple optimizations).
+
+3.21.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module neuron.
+
+3.21.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\neuron'.
+Removed a total of 0 cells.
+
+3.21.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \neuron..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~5 debug messages>
+
+3.21.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \neuron.
+Performed a total of 0 changes.
+
+3.21.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\neuron'.
+Removed a total of 0 cells.
+
+3.21.6. Executing OPT_RMDFF pass (remove dff with constant values).
+
+3.21.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \neuron..
+
+3.21.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module neuron.
+
+3.21.9. Finished OPT passes. (There is nothing left to do.)
+
+3.22. Executing TECHMAP pass (map to technology primitives).
+
+3.22.1. Executing Verilog-2005 frontend: <techmap.v>
+Parsing Verilog input from `<techmap.v>' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `\$__div_mod_u'.
+Generating RTLIL representation for module `\$__div_mod'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_lut'.
+Successfully finished Verilog frontend.
+
+3.22.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_alu\A_SIGNED=0\B_SIGNED=0\A_WIDTH=0\B_WIDTH=4\Y_WIDTH=4 for cells of type $alu.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $dff.
+Using template $paramod\_90_alu\A_SIGNED=0\B_SIGNED=0\A_WIDTH=0\B_WIDTH=32\Y_WIDTH=32 for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper maccmap for cells of type $macc.
+  add \acc (32 bits, signed)
+  add \y2 (32 bits, signed)
+  add \y1 (32 bits, signed)
+Using template $paramod$constmap:f3fcd28762c0c75804dba6d954463331cdf5a558$paramod$9603acc07b2fff1fec4914b022645bd5f0aec140\_90_shift_ops_shr_shl_sshl_sshr for cells of type $sshr.
+Using template $paramod$constmap:f3fcd28762c0c75804dba6d954463331cdf5a558$paramod$e64745fdc2b537d054596ca718a0a73e5a899aaf\_90_shift_ops_shr_shl_sshl_sshr for cells of type $sshl.
+Using template $paramod\_90_alu\A_SIGNED=1\B_SIGNED=1\A_WIDTH=1\B_WIDTH=4\Y_WIDTH=4 for cells of type $alu.
+Using extmapper simplemap for cells of type $and.
+Using template $paramod\_90_lcu\WIDTH=4 for cells of type $lcu.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_lcu\WIDTH=32 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32 for cells of type $fa.
+Using template $paramod\_90_alu\A_SIGNED=0\B_SIGNED=0\A_WIDTH=32\B_WIDTH=32\Y_WIDTH=32 for cells of type $alu.
+Using extmapper simplemap for cells of type $or.
+No more expansions possible.
+<suppressed ~1753 debug messages>
+
+3.23. Executing OPT pass (performing simple optimizations).
+
+3.23.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module neuron.
+<suppressed ~486 debug messages>
+
+3.23.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\neuron'.
+<suppressed ~90 debug messages>
+Removed a total of 30 cells.
+
+3.23.3. Executing OPT_RMDFF pass (remove dff with constant values).
+
+3.23.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \neuron..
+Removed 59 unused cells and 436 unused wires.
+<suppressed ~60 debug messages>
+
+3.23.5. Finished fast OPT passes.
+
+3.24. Executing ABC pass (technology mapping using ABC).
+
+3.24.1. Extracting gate netlist of module `\neuron' to `<abc-temp-dir>/input.blif'..
+Extracted 1208 gates and 1304 wires to a netlist network with 94 inputs and 32 outputs.
+
+3.24.1.1. Executing ABC.
+Running ABC command: berkeley-abc -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: Entered genlib library with 17 gates from file "<abc-temp-dir>/stdcells.genlib".
+ABC: + strash 
+ABC: + dretime 
+ABC: + retime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+3.24.1.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       43
+ABC RESULTS:            ANDNOT cells:      169
+ABC RESULTS:              AOI3 cells:       53
+ABC RESULTS:               MUX cells:      446
+ABC RESULTS:              NAND cells:       18
+ABC RESULTS:               NOR cells:       24
+ABC RESULTS:               NOT cells:       74
+ABC RESULTS:              OAI3 cells:       16
+ABC RESULTS:                OR cells:       99
+ABC RESULTS:             ORNOT cells:       17
+ABC RESULTS:              XNOR cells:       28
+ABC RESULTS:               XOR cells:      171
+ABC RESULTS:        internal signals:     1178
+ABC RESULTS:           input signals:       94
+ABC RESULTS:          output signals:       32
+Removing temp directory.
+
+3.25. Executing OPT pass (performing simple optimizations).
+
+3.25.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module neuron.
+<suppressed ~110 debug messages>
+
+3.25.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\neuron'.
+Removed a total of 0 cells.
+
+3.25.3. Executing OPT_RMDFF pass (remove dff with constant values).
+
+3.25.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \neuron..
+Removed 1 unused cells and 322 unused wires.
+<suppressed ~8 debug messages>
+
+3.25.5. Finished fast OPT passes.
+
+3.26. Executing HIERARCHY pass (managing design hierarchy).
+
+3.26.1. Analyzing design hierarchy..
+Top module:  \neuron
+
+3.26.2. Analyzing design hierarchy..
+Top module:  \neuron
+Removed 0 unused modules.
+
+3.27. Printing statistics.
+
+=== neuron ===
+
+   Number of wires:               1148
+   Number of wire bits:           1360
+   Number of public wires:          22
+   Number of public wire bits:     203
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1189
+     $_ANDNOT_                     169
+     $_AND_                         43
+     $_AOI3_                        53
+     $_DFF_P_                       32
+     $_MUX_                        446
+     $_NAND_                        18
+     $_NOR_                         24
+     $_NOT_                         73
+     $_OAI3_                        16
+     $_ORNOT_                       17
+     $_OR_                          99
+     $_XNOR_                        28
+     $_XOR_                        171
+
+3.28. Executing CHECK pass (checking for obvious problems).
+checking module neuron..
+found and reported 0 problems.
+
+4. Executing ABC pass (technology mapping using ABC).
+
+4.1. Extracting gate netlist of module `\neuron' to `<abc-temp-dir>/input.blif'..
+Extracted 1157 gates and 1251 wires to a netlist network with 94 inputs and 32 outputs.
+
+4.1.1. Executing ABC.
+Running ABC command: berkeley-abc -s -f <abc-temp-dir>/abc.script 2>&1
+ABC: ABC command line: "source <abc-temp-dir>/abc.script".
+ABC: 
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_lut <abc-temp-dir>/lutdefs.txt 
+ABC: + strash 
+ABC: + ifraig 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + retime 
+ABC: + strash 
+ABC: + dch -f 
+ABC: + if 
+ABC: + mfs2 
+ABC: + lutpack -S 1 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+4.1.2. Re-integrating ABC results.
+ABC RESULTS:              $lut cells:      862
+ABC RESULTS:        internal signals:     1125
+ABC RESULTS:           input signals:       94
+ABC RESULTS:          output signals:       32
+Removing temp directory.
+
+5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \neuron..
+Removed 0 unused cells and 1251 unused wires.
+<suppressed ~1 debug messages>
+
+6. Printing statistics.
+
+=== neuron ===
+
+   Number of wires:                422
+   Number of wire bits:            634
+   Number of public wires:          22
+   Number of public wire bits:     203
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                463
+     $_DFF_P_                       32
+     $lut                          431
+
+End of script. Logfile hash: 38e235a6e1
+CPU: user 0.62s system 0.01s, MEM: 26.76 MB total, 20.33 MB resident
+Yosys 0.9 (git sha1 1979e0b)
+Time spent: 19% 18x opt_clean (0 sec), 15% 2x techmap (0 sec), ...
