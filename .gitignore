@@ -3,3 +3,4 @@ __pycache__/
 fog/data/
 fog/windows.npz
 fog/rtl/sim
+fog/rtl/sim_neuron
