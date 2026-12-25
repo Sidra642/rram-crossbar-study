@@ -82,6 +82,10 @@ One gain per layer corrects the average drift but not the cell-to-cell differenc
 - One small network and dataset.
 
 ## How to run
-Install ngspice, then: pip install -r requirements.txt
-Run a Python file with: python <file>.py
-Run a circuit with: ngspice -b <file>.cir
+Install ngspice, then:
+```
+pip install -r requirements.txt
+python variation.py
+ngspice -b tia_column.cir
+```
+
