@@ -29,7 +29,6 @@ Vs3 col3 0 0
 
 .control
 op
-print v(col1) v(out1) -v(out1)/100k
 print v(col1) v(out1)
 print (-v(out1))/100k
 .endc
