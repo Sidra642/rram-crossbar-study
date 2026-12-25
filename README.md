@@ -17,3 +17,16 @@ current into a voltage (Vout = -I x Rf). The 1.4 uA current gave about -0.14 V.
 | 10 | 12.1 mV | 13.8 % |
 
 Lower gain lets the column move away from 0 V, so the current is less accurate.
+
+## Conductance variation (30 simulated chips per setting)
+| Sigma | Mean accuracy | Std |
+|---|---|---|
+| 0 % | 96.7 % | 0.0 |
+| 5 % | 96.7 % | 0.4 |
+| 10 % | 95.8 % | 0.7 |
+| 20 % | 91.9 % | 2.7 |
+| 30 % | 85.0 % | 7.1 |
+| 50 % | 68.3 % | 12.4 |
+
+Accuracy falls and chips differ more from each other as variation grows.
+The error values are assumed, not measured from real RRAM devices.
