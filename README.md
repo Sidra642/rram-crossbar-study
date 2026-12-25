@@ -45,3 +45,11 @@ About 3-4 bits per cell is enough for this small network. The small rise at
 | Accuracy (%) | 96.7 | 96.9 | 96.6 | 95.7 | 91.7 | 84.5 |
 
 Read noise changes on every read, unlike programming variation, which stays fixed.
+
+## Conductance drift (30 simulated chips per setting)
+| Time (s) | 1 | 1e2 | 1e4 | 1e6 | 1e8 |
+|---|---|---|---|---|---|
+| Accuracy (%) | 96.7 | 96.0 | 93.2 | 86.2 | 75.8 |
+
+The drift law comes mainly from phase-change memory. I use it as a stress test,
+not as a validated RRAM model.
