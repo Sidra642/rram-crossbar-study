@@ -53,3 +53,12 @@ Read noise changes on every read, unlike programming variation, which stays fixe
 
 The drift law comes mainly from phase-change memory. I use it as a stress test,
 not as a validated RRAM model.
+
+
+## Gain calibration for drift
+| Time (s) | 1 | 1e2 | 1e4 | 1e6 | 1e8 |
+|---|---|---|---|---|---|
+| Uncalibrated (%) | 96.7 | 96.0 | 93.2 | 86.2 | 75.8 |
+| Calibrated (%) | 96.7 | 96.0 | 93.4 | 88.0 | 80.2 |
+
+One gain per layer corrects the average drift but not the cell-to-cell differences.
