@@ -30,3 +30,11 @@ Lower gain lets the column move away from 0 V, so the current is less accurate.
 
 Accuracy falls and chips differ more from each other as variation grows.
 The error values are assumed, not measured from real RRAM devices.
+
+## Limited conductance precision
+| Bits per cell | 1 | 2 | 3 | 4 | 6 | 8 |
+|---|---|---|---|---|---|---|
+| Accuracy (%) | 25.6 | 88.4 | 95.3 | 97.3 | 96.7 | 96.7 |
+
+About 3-4 bits per cell is enough for this small network. The small rise at
+4 bits is only 3 test images and is not a real improvement.
