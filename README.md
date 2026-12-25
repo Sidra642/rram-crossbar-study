@@ -89,3 +89,6 @@ python variation.py
 ngspice -b tia_column.cir
 ```
 
+## Resource comparison (Yosys, 6-input LUTs, no DSP blocks)
+With programmable two-term shifts, the neuron did not clearly save area over an
+8-bit multiplier neuron. The result changed with the synthesis flow.
