@@ -62,3 +62,26 @@ not as a validated RRAM model.
 | Calibrated (%) | 96.7 | 96.0 | 93.4 | 88.0 | 80.2 |
 
 One gain per layer corrects the average drift but not the cell-to-cell differences.
+
+## IR drop (ngspice, random N x N arrays, 2 ohm per wire segment)
+| Array size | 4 | 8 | 16 | 32 | 64 |
+|---|---|---|---|---|---|
+| Mean current error (%) | 0.16 | 0.51 | 1.89 | 6.86 | 21.51 |
+
+## What I learned
+- A column must be held near 0 V, otherwise its current is not the dot product.
+- Variation, read noise, drift and few conductance levels all can reduce accuracy.
+- Gain calibration recovers only part of the accuracy lost to drift.
+- Wire resistance limits how large an array can be.
+
+## Limitations
+- Device values are assumed, not measured.
+- Each non-ideality was tested separately, not all together.
+- IR drop and op-amp gain are not yet included in the network accuracy.
+- Bias, ReLU and subtraction are ideal math; no DAC or ADC is modelled.
+- One small network and dataset.
+
+## How to run
+Install ngspice, then: pip install -r requirements.txt
+Run a Python file with: python <file>.py
+Run a circuit with: ngspice -b <file>.cir
