@@ -4,3 +4,5 @@ fog/data/
 fog/windows.npz
 fog/rtl/sim
 fog/rtl/sim_neuron
+fog/rtl/data/
+fog/rtl/sim_network
