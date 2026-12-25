@@ -1,0 +1,39 @@
+* Two-stage CMOS op-amp as the column amplifier
+* Generic textbook transistor models, not a real foundry process
+.model nch nmos (level=1 vto=0.4 kp=200u lambda=0.05)
+.model pch pmos (level=1 vto=-0.4 kp=80u lambda=0.05)
+
+Vdd vdd 0 0.9
+Vss vss 0 -0.9
+
+* Bias current, copied by M5 and M7
+Ib  vdd nb 10u
+M8  nb nb vss vss nch W=2u L=1u
+M5  tail nb vss vss nch W=4u L=1u
+
+* Stage 1: differential pair (M1 M2) with current mirror load (M3 M4)
+M1  n1 col  tail vss nch W=10u L=1u
+M2  n2 0    tail vss nch W=10u L=1u
+M3  n1 n1 vdd vdd pch W=5u L=1u
+M4  n2 n1 vdd vdd pch W=5u L=1u
+
+* Stage 2: output amplifier
+M6  out n2 vdd vdd pch W=20u L=1u
+M7  out nb vss vss nch W=8u L=1u
+Cc  n2 out 1p
+
+* Column 1 of your crossbar and the feedback resistor
+V1 row1 0 0.1
+V2 row2 0 0.2
+V3 row3 0 0.3
+R11 row1 col 1Meg
+R21 row2 col 500k
+R31 row3 col 333.333k
+Rf  col out 100k
+
+.control
+op
+print v(col) v(out)
+print (v(col)-v(out))/100k
+.endc
+.end
