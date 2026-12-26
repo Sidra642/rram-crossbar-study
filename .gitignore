@@ -6,3 +6,5 @@ fog/rtl/sim
 fog/rtl/sim_neuron
 fog/rtl/data/
 fog/rtl/sim_network
+fog/rtl/runs/
+fog/rtl/sim_layout

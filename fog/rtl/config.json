@@ -1,0 +1,6 @@
+{
+  "DESIGN_NAME": "neuron",
+  "VERILOG_FILES": ["dir::neuron_layout.v"],
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 20
+}

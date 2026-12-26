@@ -124,7 +124,12 @@ vvp sim_network
 **Multiplier neuron, for comparison**
 ![Multiplier neuron](docs/figures/mult_neuron.png)
 
+### Physical layout (LibreLane, SkyWater 130 nm)
+![Neuron layout](docs/figures/layout.png)
 
+Layout of one shift-accumulate neuron. DRC, LVS and antenna checks passed, with no
+setup or hold violations at a 20 ns clock. Max slew warnings remain in the slow
+corners. Die area: 22831.2µm². Not fabricated.
 ## Repository layout
 
 ```
