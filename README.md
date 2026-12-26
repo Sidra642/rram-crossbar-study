@@ -136,5 +136,3 @@ vvp sim_network
 ## Reference
 M. Bächlin et al., "Wearable assistant for Parkinson's disease patients with the freezing of gait symptom," *IEEE Transactions on Information Technology in Biomedicine*, 14(2), 2010.
 
-## Acknowledgement
-I used an AI assistant for guidance and code while learning this.
