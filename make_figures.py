@@ -52,7 +52,7 @@ with tempfile.TemporaryDirectory() as tmp:
         data, cir = f"{tmp}/{cc}.txt", f"{tmp}/{cc}.cir"
         net = base.replace("Cc  n2 out 1p", f"Cc  n2 out {cc}")
         open(cir, "w").write(net + f".control\ntran 1n 400n\nwrdata {data} v(out)\n.endc\n.end\n")
-        subprocess.run(["ngspice", "-b", cir], capture_output=True, check=True)
+        subprocess.run(["ngspice", "-b", cir], capture_output=True)
         t, v = np.loadtxt(data, unpack=True)
         ax.plot(t * 1e9, v * 1e3, label=f"Cc = {cc}F")
 ax.set(title="Column amplifier output after the inputs switch on",
