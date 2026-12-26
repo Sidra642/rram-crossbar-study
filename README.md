@@ -7,6 +7,41 @@
 ![Verilog](https://img.shields.io/badge/RTL-Icarus_Verilog-purple)
 ![Yosys](https://img.shields.io/badge/Synthesis-Yosys-green)
 
+## Background
+
+**The problem.** People with Parkinson's disease can experience *freezing of gait*:
+they suddenly feel unable to step forward, which can lead to falls. A small wearable
+that notices a freeze could give a cue, such as a sound, to help the person move again.
+
+**What is needed.** A wearable runs on a small battery, so its electronics must use
+little energy. Neural networks spend much of their effort multiplying numbers and
+moving them in and out of memory. Two ideas can reduce this:
+
+- **Analog compute-in-memory:** store the weights as electrical conductances and let
+  the circuit do the multiply-and-add where they are stored.
+- **Power-of-2 weights:** replace multiplication with bit shifts in digital hardware.
+
+**The catch.** Analog circuits are imperfect: devices vary, signals are noisy and
+wires have resistance. Simplified weights can also reduce accuracy.
+
+**What this project does**
+1. Builds a crossbar step by step, from Ohm's law to a transistor-level amplifier.
+2. Measures how device and circuit imperfections affect results.
+3. Detects freezing of gait from body-worn motion sensors, using public patient data.
+4. Implements a shift-based neuron in Verilog and takes it to a chip layout.
+
+This is a learning study in simulation. It is not a medical device, no chip was
+fabricated, and energy use was not measured.
+
+### Key terms
+| Term | Meaning |
+|---|---|
+| Crossbar | A grid of wires with a programmable resistor at each crossing |
+| Conductance | How easily current flows (the inverse of resistance) |
+| Sensitivity | Share of real freezes that are detected |
+| Specificity | Share of normal windows correctly left alone |
+| RTL | A description of digital hardware, here written in Verilog |
+
 ## Highlights
 
 | Result | Value |
