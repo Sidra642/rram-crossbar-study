@@ -113,6 +113,17 @@ cd rtl
 iverilog -g2012 -o sim_network shift_mult.v neuron.v tb_network.v
 vvp sim_network
 ```
+### Hardware diagrams (Yosys)
+
+**Shift neuron:** two shift units feeding an accumulator
+![Shift neuron](docs/figures/neuron.png)
+
+**Inside one shift unit**
+![Shift unit](docs/figures/shift_mult.png)
+
+**Multiplier neuron, for comparison**
+![Multiplier neuron](docs/figures/mult_neuron.png)
+
 
 ## Repository layout
 
